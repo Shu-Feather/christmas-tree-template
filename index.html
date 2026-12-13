@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171441">
+  <title>Merry Christmas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffcc55' d='M7 0h2v3h2v2h5v3h-3v2h-2v2h2v4h-3v-2H6v2H3v-4h2v-2H3V8H0V5h5V3h2z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main aria-label="雪谷里的圣诞树">
+    <div id="valley" aria-hidden="true"><img src="./design/violet-valley.png" alt=""></div>
+    <div id="fir"><img src="./design/fir-detail.png" alt="雪山环绕的山谷里，星光照亮了圣诞树。" draggable="false"></div>
+    <canvas id="town" role="img" aria-label="礼物堆在树下，提灯的小雪人守在篝火旁。">
+      <img src="./design/firepit.png" alt="围着柴火的石头">
+    </canvas>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <button id="moon" aria-label="轻摇新月，让星星化作流星"></button>
+    <button id="music" aria-label="背景音乐" aria-pressed="false" title="播放背景音乐">
+      <svg aria-hidden="true" viewBox="0 0 18 18" fill="currentColor" shape-rendering="crispEdges">
+        <path d="M6 4h4V3h4V2h2v11h-1v1h-4v-1h-1v-2h1v-1h3V6h-4v1H8v8H7v1H3v-1H2v-2h1v-1h3z"/>
+        <path class="mute" d="M2 2l14 14" fill="none" stroke="#152455" stroke-width="3"/>
+        <path class="mute" d="M2 2l14 14" fill="none" stroke="#ffba8b" stroke-width="1.5"/>
+      </svg>
+    </button>
+    <div id="wish-tools" hidden>
+      <button id="compose" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill="#662339" d="M4 7V2h6v2h4V2h6v5h3v7h-2v9H3v-9H1V7z"/>
+          <path fill="#ffca59" d="M5 3h4v2h2v2h2V5h2V3h4v4h-2v2H7V7H5z"/>
+          <path fill="#b33637" d="M7 5h2v2H7zm8 0h2v2h-2z"/>
+          <path fill="#d33948" d="M4 13h16v9H4z"/>
+          <path fill="#ff6359" d="M2 8h20v4H2zM5 14h2v6H5z"/>
+          <path fill="#ffda69" d="M10 8h4v14h-4z"/>
+          <path fill="#fff4b0" d="M3 8h18v1H3zm7 6h1v7h-1z"/>
+        </svg>
+        挂礼物
+      </button>
+      <div id="wish-pages" hidden>
+        <button id="newer" aria-label="较新的礼物">‹</button>
+        <button id="older" aria-label="更早的礼物">›</button>
+      </div>
+    </div>
+    <div id="gifts"></div>
+    <div id="wishes"></div>
+    <p id="notice" role="alert"></p>
+    <noscript>请打开浏览器的 JavaScript，来拆圣诞礼物。</noscript>
+  </main>
+  <dialog aria-describedby="caption">
+    <article>
+      <div class="paper">
+        <div id="snapshot">
+          <p id="loading" role="status" hidden>正在冲洗照片…</p>
+          <div id="failed" hidden>
+            <p role="alert">照片没能加载出来</p>
+            <button id="retry">重新加载</button>
+          </div>
+        </div>
+        <p id="caption"></p>
+      </div>
+      <div class="actions">
+        <button id="ground" hidden>放回树下</button>
+        <button id="back" autofocus>挂到树上</button>
+      </div>
+    </article>
+  </dialog>
+  <dialog id="wish-dialog" aria-labelledby="wish-title">
+    <div class="stationery">
+      <button id="dismiss" aria-label="关闭">×</button>
+      <h2 id="wish-title">挂一份礼物</h2>
+      <form id="wish-form">
+        <div id="choices" role="group" aria-label="选择圣诞礼物"></div>
+        <label class="note">
+          <span>写给你的话</span>
+          <span id="count">0 / 120</span>
+          <textarea name="message" required maxlength="120" rows="3" placeholder="写一句圣诞祝福吧…"></textarea>
+        </label>
+        <label class="signature">署名<input name="name" maxlength="16" placeholder="可以留空" autocomplete="off"></label>
+        <p id="wish-status" role="status"></p>
+        <button type="submit" id="hang">挂到树上</button>
+      </form>
+      <section id="wish-card" hidden>
+        <div id="keepsake"></div>
+        <p id="message"></p>
+        <p id="sender"></p>
+        <button id="return-tree">回到树下</button>
+      </section>
+    </div>
+  </dialog>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

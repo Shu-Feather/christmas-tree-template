@@ -1,0 +1,30 @@
+# Personal inputs and build outputs (the built HTML contains the entire album).
+/custom/
+/dist/
+/public/
+/photos/
+/reference/
+/design/*
+!/design/violet-valley.png
+!/design/fir-detail.png
+!/design/giftboxes.png
+!/design/firepit.png
+*.mp3
+*.mp4
+*.zip
+
+# Credentials, local services and deployment settings.
+.env
+.env.*
+.dev.vars*
+.wrangler/
+wrangler.jsonc
+*.sqlite*
+*.db
+*.db-*
+
+node_modules/
+*.log
+.DS_Store
+.vscode/
+.idea/

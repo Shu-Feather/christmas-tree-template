@@ -1,0 +1,173 @@
+#wish-tools {
+  position: absolute;
+  top: calc(var(--tools-top) + var(--tool-size) + 8px);
+  right: var(--tools-right);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 3;
+  gap: 12px;
+}
+#compose, #wish-pages {
+  display: flex;
+  align-items: center;
+  color: #fff2c5;
+  background: #132050d9;
+  box-shadow: 0 -2px #ffdf91, 0 2px #ca8957, 2px 0 #e7ae68, -2px 0 #e7ae68, 0 5px #10143999;
+}
+#compose {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  width: var(--tool-size);
+  height: 56px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  font-weight: 600;
+}
+#compose svg { width: 27px; filter: drop-shadow(0 2px #100e32); }
+#compose:hover { background: #303369; }
+#compose:active, #hang:active, #return-tree:active { transform: translateY(2px); }
+#wish-tools.disconnected #compose::after { content: "!"; position: absolute; top: 2px; right: 3px; color: #ffa680; }
+#wish-pages button { width: 40px; height: 40px; font: 28px/1 Georgia, serif; }
+#wish-pages button:disabled { opacity: .38; }
+.trinket {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  width: clamp(21px, calc(68 * var(--unit)), 68px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.trinket::before {
+  content: "";
+  position: absolute;
+  bottom: 78%;
+  height: 31%;
+  width: 2px;
+  background: #ffda7f;
+  box-shadow: 1px 0 #6f4828;
+}
+.trinket canvas {
+  width: 76%;
+  filter: drop-shadow(0 2px 1px #100a24) drop-shadow(0 0 4px #ffcd726e);
+  transform-origin: 50% -14%;
+  animation: rock 4s ease-in-out var(--delay) infinite;
+}
+@media (hover: hover) {
+  .trinket:hover canvas { transform: scale(1.15); }
+}
+body:has(dialog[open]) :is(.trinket, .ornament) canvas { animation-play-state: paused; }
+
+/* Cream note paper pinned behind a narrow candy-striped ribbon. */
+#wish-dialog {
+  padding: max(42px,env(safe-area-inset-top)) 0 max(24px,env(safe-area-inset-bottom));
+  overflow: auto;
+  align-items: safe center;
+}
+#wish-dialog #music { top: 4px; right: 4px; }
+.stationery {
+  width: min(396px, 90vw);
+  position: relative;
+  background: linear-gradient(130deg, #fffbee, #fff0d4);
+  padding: 24px clamp(16px,5vw,28px) 26px;
+  box-shadow: 0 5px #dcaf80, 0 9px #64283c, 0 20px 68px #0c082978;
+  --dx: 0px;
+  --dy: 30px;
+  animation: unfold .32s ease-out;
+}
+.stationery::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: repeating-linear-gradient(130deg,#c13443 0 9px,#ffe7b8 9px 15px,#236055 15px 24px,#ffe7b8 24px 30px);
+}
+#dismiss { position: absolute; top: 10px; right: 3px; width: 44px; height: 44px; font: 28px/1 system-ui; color: #835150; }
+#wish-title { margin: 0 0 16px; font-size: 21px; letter-spacing: .1em; color: #932639; }
+#wish-title::before, #wish-title::after { content: "✦"; font-size: 15px; color: #c58a38; margin: 0 12px; vertical-align: 2px; }
+#choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 17px;
+}
+#choices label {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  position: relative;
+  background: #f6e7cf;
+  color: #644238;
+  font-size: 13px;
+  padding: 9px 2px 6px;
+  cursor: pointer;
+}
+#choices input { appearance: none; position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+#choices label:has(:checked) { color: #942337; background: #ffe2ad; box-shadow: inset 0 0 0 2px #c63e43; font-weight: bold; }
+#choices label:has(:checked)::after {
+  content: "✓";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  color: #fff7d9;
+  background: #bb3942;
+  pointer-events: none;
+}
+#choices canvas { width: clamp(38px,6.5dvh,58px); filter: drop-shadow(0 2px #84492328); pointer-events: none; }
+#choices label:hover canvas { transform: translateY(-2px); }
+.note, .signature { display: flex; align-items: center; font-size: 14px; font-weight: 600; color: #28544a; }
+.note { flex-wrap: wrap; justify-content: space-between; }
+#count { font-size: 12px; color: #815d4f; font-weight: 400; }
+.note textarea, .signature input {
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.65;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  color: #432b40;
+  background: transparent;
+  padding: 0;
+}
+.note textarea { width: 100%; margin-top: 4px; resize: none; background: repeating-linear-gradient(transparent 0 calc(1.65em - 1px),#dbbea5 calc(1.65em - 1px) 1.65em); }
+.signature { margin-top: 12px; gap: 16px; }
+.signature input { flex: 1; border-bottom: 1px solid #dbbea5; }
+#wish-dialog :focus-visible { outline: 2px solid #9b503a; outline-offset: 2px; }
+#wish-dialog #dismiss:focus-visible { outline: 1px solid #c1997b; outline-offset: -7px; }
+#wish-status { margin-top: 18px; font-size: 12px; color: #a51626; font-weight: 600; }
+#wish-status:not(:empty) { margin-bottom: 12px; }
+#hang, #return-tree {
+  min-height: 44px;
+  width: calc(100% - 8px);
+  letter-spacing: .15em;
+  background: #b13341;
+  color: #fff6da;
+  box-shadow: 0 4px #6e263f, inset 0 3px #e87564, -4px 0 #97293c, 4px 0 #97293c;
+}
+#hang:hover, #return-tree:hover { background: #cc4249; }
+#hang:disabled { opacity: .65; }
+#keepsake canvas { width: 82px; margin: 24px auto 18px; filter: drop-shadow(0 4px #84492328); }
+#message { white-space: pre-wrap; overflow-wrap: anywhere; font: 500 20px/1.7 "Kaiti SC",STKaiti,KaiTi,serif; }
+#sender { margin: 18px 0 24px; text-align: right; color: #882f39; overflow-wrap: anywhere; }
+@media (max-height: 640px) {
+  .stationery { padding-block: 17px; }
+  #wish-title, #choices { margin-bottom: 9px; }
+  #choices label { padding-block: 5px; }
+  #wish-status { margin-top: 12px; }
+  .signature { margin-top: 6px; }
+}
+@media (max-height: 480px) and (min-width: 595px) {
+  #wish-dialog { padding-block: 14px 22px; }
+  .stationery:has(form:not([hidden])) { width: min(82vw,660px); padding-inline: 18px; }
+  #wish-form { display: grid; grid-template-columns: 42% 1fr; align-items: center; column-gap: 20px; }
+  #choices { grid-row: 1 / 5; margin-bottom: 0; }
+  #choices label { padding-block: 11px; }
+  #hang { justify-self: center; }
+  #keepsake canvas { width: 48px; margin-block: 10px; }
+  #sender { margin-block: 10px; }
+}

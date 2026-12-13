@@ -1,0 +1,20 @@
+{
+  "name": "christmas-tree-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler main.ts && vite build",
+    "preview": "vite preview",
+    "start": "node server.mjs",
+    "customize": "node customize.mjs",
+    "build:static": "npm run build -- --mode static"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4",
+    "wrangler": "4.173.1"
+  },
+  "license": "Apache-2.0"
+}
