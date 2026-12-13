@@ -4,7 +4,7 @@ import { album, settings } from './album'
 import { firX, hooks, moonDuration, moonOffset, winter, worldHeight } from './scenery'
 import { drawPresent, giftArc, wrapping } from './presents'
 import { clearing } from './campfire'
-import { chime, musicRunning, pauseMusic, setMusic } from './music'
+import { chime, musicState, pauseMusic, setMusic } from './music'
 import { setupWishes } from './wishes'
 
 document.title = settings.title
@@ -48,42 +48,41 @@ try {
   notify('无法读取上次的进度，可以从头拆起')
 }
 
-const autoplay = new AbortController()
 let wantsMusic = true
 let request = 0
-function showMusic(playing: boolean) {
-  music.setAttribute('aria-pressed', String(playing))
-  music.title = playing ? '关闭背景音乐' : '播放背景音乐'
+function showMusic() {
+  const state = musicState()
+  music.setAttribute('aria-pressed', String(state === 'playing'))
+  music.setAttribute('aria-busy', String(state === 'loading'))
+  const action = state === 'playing' ? '关闭' : state === 'loading' ? '取消加载' : '播放'
+  music.title = action + '背景音乐'
 }
 
-async function changeMusic(next: boolean, manual = false) {
+async function changeMusic(next: boolean) {
   const current = ++request
   wantsMusic = next
-  if (!next) autoplay.abort()
   try {
-    const pending = setMusic(next)
-    // A second tap can cancel playback while the recording is decoding.
-    showMusic(next && (manual || musicRunning()))
-    const playing = await pending
-    if (current !== request) return
-    if (playing) autoplay.abort()
-    showMusic(playing)
+    const pending = setMusic(next, showMusic)
+    showMusic()
+    await pending
+    showMusic()
   } catch (error) {
     if (current !== request) return
-    wantsMusic = false
-    autoplay.abort()
-    showMusic(false)
+    if (next) void changeMusic(false)
     console.warn('Background music was interrupted', error)
     notify('背景音乐暂时无法播放，请点音符重试')
   }
 }
 
-music.onclick = () => changeMusic(!musicRunning() && music.getAttribute('aria-pressed') !== 'true', true)
-// Let the music button handle its own gesture so a first tap cannot toggle twice.
+music.onclick = () => changeMusic(musicState() === 'paused')
+// iOS may interrupt audio after a successful start. Keep gestures available
+// for recovery, and respect an explicit mute until the music button is tapped.
 for (const event of ['pointerdown', 'touchend', 'click', 'keydown']) {
   document.addEventListener(event, e => {
-    if (!music.contains(e.target as Node)) void changeMusic(true)
-  }, { capture: true, passive: true, signal: autoplay.signal })
+    if (wantsMusic && !document.hidden && musicState() === 'paused' && !music.contains(e.target as Node)) {
+      void changeMusic(true)
+    }
+  }, { capture: true, passive: true })
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) pauseMusic()

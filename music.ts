@@ -6,6 +6,18 @@ let music: AudioContext | undefined
 let player: AudioBufferSourceNode | undefined
 let loading: Promise<void>
 
+// Request media playback for both the music box and custom tracks on iOS.
+// Browsers without Audio Session support keep their default routing.
+function setSession(type: 'playback' | 'auto') {
+  const { audioSession } = navigator as Navigator & { audioSession?: { type: string } }
+  if (!audioSession || audioSession.type === type) return
+  try {
+    audioSession.type = type
+  } catch (error) {
+    console.warn('Could not change the audio session type', error)
+  }
+}
+
 function tone(ctx: BaseAudioContext, hz: number, start: number, volume: number, decay: number) {
   const oscillator = ctx.createOscillator()
   const gain = ctx.createGain()
@@ -80,37 +92,35 @@ async function loadTrack(ctx: AudioContext) {
   player = track
 }
 
-export function musicRunning() {
-  return music?.state === 'running'
+export function musicState() {
+  if (music?.state !== 'running') return 'paused'
+  return player ? 'playing' : 'loading'
 }
 
-export async function setMusic(enabled: boolean): Promise<boolean> {
+export async function setMusic(enabled: boolean, onStateChange: () => void) {
   if (!enabled) {
     const previous = music
     music = undefined
+    if (previous) previous.onstatechange = null
     player?.stop()
     player = undefined
+    setSession('auto')
     await previous?.close()
-    return false
+    return
   }
   // A blocked resume can stay pending until a gesture. Share the context and
   // source across attempts, but call resume synchronously in every gesture.
-  if (!music) {
+  setSession('playback')
+  if (!music || music.state === 'closed') {
     music = new AudioContext()
-    loading = loadTrack(music)
+    music.onstatechange = onStateChange
+    player = undefined
+    loading = loadTrack(music).then(onStateChange)
   }
-  const ctx = music
-  try {
-    const resume = ctx.resume().catch(error => {
-      if (error.name !== 'NotAllowedError') throw error
-    })
-    await Promise.all([resume, loading])
-    return ctx === music && ctx.state === 'running'
-  } catch (error) {
-    if (ctx !== music) return false
-    await setMusic(false)
-    throw error
-  }
+  const resume = music.resume().catch(error => {
+    if (error.name !== 'NotAllowedError') throw error
+  })
+  await Promise.all([resume, loading])
 }
 
 export function pauseMusic() {

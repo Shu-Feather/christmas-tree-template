@@ -21,7 +21,9 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. **挂到树上** hangs a card and **放回树下** returns it. Reading each card once unlocks the star, even if all nine go back under the tree. The music button toggles sound. If the browser blocks autoplay, tap the scene.
+Open the local URL printed by Vite. **挂到树上** hangs a card and **放回树下** returns it. Reading each card once unlocks the star, even if all nine go back under the tree.
+
+**Sound on mobile** — Tap the scene if the browser blocks autoplay or the music stops after switching apps. The music button keeps the page muted until you turn sound back on or reload. On supported iPhones, the template requests [media playback](https://developer.mozilla.org/en-US/docs/Web/API/AudioSession/type) for both the built-in tune and your MP3. This can pause music in other apps.
 
 ## Make it yours
 
