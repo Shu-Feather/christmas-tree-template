@@ -2,6 +2,8 @@
 
 [简体中文](README-CH.md) · [Customize the tree](#make-it-yours) · [Publish](#publish) · [Apache-2.0](LICENSE)
 
+This README was written by **OpenAI CODEX**.
+
 Turn nine photos into presents under a pixel-art Christmas tree. Open a box, hang its picture on a branch or put it back, then open all nine to light the star and reveal a final message. Tap the crescent to send a shooting star across the valley.
 
 ![A glowing Christmas tree between nine presents and a snowman holding a lantern](docs/preview.jpg)
